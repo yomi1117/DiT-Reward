@@ -26,13 +26,23 @@ This repository provides:
 
 ## Key Findings & Results
 
-### 1. Generative Representations & Depth Probing
+### 1. Preference Signals in Pretrained DiTs
 
-Layer-wise similarity analysis reveals distinct functional block structure across DiT depth that remains stable across denoising steps. Linear/MLP probing on frozen representations shows that preference-relevant signal concentrates in **middle-to-late layers** (peaking at Layer 24 with **71.98%** HPDv3 accuracy), and combining cross-block representations further improves probing accuracy (reaching **72.65%** for B1 + B2).
+Do preference-relevant features already exist before reward-model fine-tuning? With the pretrained **SD3.5-Large backbone frozen**, training only a lightweight reward head (~10M parameters) achieves **72.3% HPDv3 accuracy**. This isolates information inherited from generative pretraining from information learned through backbone adaptation.
 
-<p align="center">
-  <img src="assets/representations.png" alt="Layer similarity and representation probing" width="85%">
-</p>
+Depth probing further reveals where this information is concentrated and how different stages complement one another:
+
+| Frozen-backbone representation probe | HPDv3 accuracy |
+|---|---:|
+| Single layer: 0 | 58.71% |
+| Single layer: 24 | 71.98% |
+| Within-block pair: B1 + B1 | 69.55% |
+| Within-block pair: B2 + B2 | 71.65% |
+| Cross-block pair: B1 + B2 | **72.65%** |
+
+<sub>B1 covers layers 12–17; B2 covers layers 20–25. These are frozen-representation probes, not the full-backbone single- vs. multi-layer training ablation.</sub>
+
+Together, these results show that pretrained DiT features already support preference prediction, with the strongest single-layer signal in the middle-to-late layers and complementary information across distinct stages. This motivates DiT-Reward's multi-layer readout.
 
 ### 2. Human Preference Benchmarks
 
