@@ -1,4 +1,4 @@
-"""Generative-backbone Bradley-Terry reward model (SD3.5-Medium).
+"""SD3.5-Medium/Large backbone for DiT-Reward preference training.
 
 Design summary:
     1. VAE encodes clean image -> latent z0    (frozen by default)
@@ -39,7 +39,7 @@ import torch.nn.functional as F
 # Config
 # -----------------------------------------------------------------------------
 @dataclass
-class GenRMConfig:
+class SD3RewardConfig:
     # selector used by train.py to route to SD3 or Z-Image implementation.
     # keep default as sd3 for backward compatibility.
     backbone_type: str = "sd3"
@@ -125,7 +125,7 @@ def _resolve_dtype(name: str) -> torch.dtype:
     }[name]
 
 
-def load_sd3_components(cfg: GenRMConfig):
+def load_sd3_components(cfg: SD3RewardConfig):
     """Load just (vae, transformer, scheduler) from a local SD3.5 dir.
 
     We deliberately avoid `StableDiffusion3Pipeline.from_pretrained` because
@@ -192,7 +192,7 @@ def _try_load_text_encoders(root: str, dtype):
         }
         return bundle
     except Exception as e:  # noqa: BLE001
-        print(f"[hpsv3_genrm] text encoders not loaded ({e}); "
+        print(f"[dit_reward] text encoders not loaded ({e}); "
               f"falling back to zero prompt embeddings.")
         return None
 
@@ -200,14 +200,14 @@ def _try_load_text_encoders(root: str, dtype):
 # -----------------------------------------------------------------------------
 # Model
 # -----------------------------------------------------------------------------
-class GenerativeBackboneRewardModel(nn.Module):
+class SD3RewardModel(nn.Module):
     """Reward model using a (frozen-by-default) generative backbone.
 
     Forward signature is intentionally simple:
         forward(pixel_values, prompts) -> Tensor[B, output_dim]
     """
 
-    def __init__(self, cfg: GenRMConfig):
+    def __init__(self, cfg: SD3RewardConfig):
         super().__init__()
         self.cfg = cfg
 
@@ -252,8 +252,7 @@ class GenerativeBackboneRewardModel(nn.Module):
             nn.GELU(),
             nn.Linear(cfg.head_hidden_dim // 4, cfg.output_dim),
         )
-        # head always trains in fp32 for numerical stability (same trick as
-        # HPSv3's reward head).
+        # Keep the reward head in float32 for numerical stability.
         self.rm_head.to(torch.float32)
 
     # -- public ---------------------------------------------------------

@@ -49,7 +49,7 @@ import torch.nn.functional as F
 # Config
 # -----------------------------------------------------------------------------
 @dataclass
-class QwenImageRMConfig:
+class QwenRewardConfig:
     # selector used by train.py to route here.
     backbone_type: str = "qwenimage"
 
@@ -140,14 +140,14 @@ _PROMPT_TEMPLATE_START_IDX = 34
 # -----------------------------------------------------------------------------
 # Model
 # -----------------------------------------------------------------------------
-class QwenImageRewardModel(nn.Module):
+class QwenRewardModel(nn.Module):
     """Reward model using the (frozen-by-default) Qwen-Image DiT backbone.
 
     Forward signature matches the SD3 / Z-Image reward models:
         forward(pixel_values, prompts) -> Tensor[B, output_dim]
     """
 
-    def __init__(self, cfg: QwenImageRMConfig):
+    def __init__(self, cfg: QwenRewardConfig):
         super().__init__()
         self.cfg = cfg
         self._captured: List = []
@@ -219,7 +219,7 @@ class QwenImageRewardModel(nn.Module):
             nn.GELU(),
             nn.Linear(cfg.head_hidden_dim // 4, cfg.output_dim),
         )
-        # head always trains in fp32 for numerical stability (same as HPSv3).
+        # Keep the reward head in float32 for numerical stability.
         self.rm_head.to(torch.float32)
 
     # -- public ---------------------------------------------------------

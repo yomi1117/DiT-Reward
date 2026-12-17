@@ -1,4 +1,4 @@
-"""Bradley-Terry trainer for hpsv3_genrm.
+"""Bradley-Terry preference trainer for DiT-Reward.
 
 We subclass HuggingFace's plain `Trainer` (not trl.RewardTrainer) because we
 do not use tokenized text columns; the reward model takes raw pixel tensors

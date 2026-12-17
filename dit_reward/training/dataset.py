@@ -1,8 +1,7 @@
-"""Pairwise clean-image dataset for hpsv3_genrm.
+"""RGB image pairs and prompts for DiT-Reward preference training.
 
-Reuses the same JSON schema as HPSv3 (`path1`, `path2`, `prompt`,
-`choice_dist`, optional `confidence`). We only need the clean RGB image, so
-no QWen2VL processor is involved.
+Records contain `path1`, `path2`, `prompt`, `choice_dist`, and optional
+`confidence`. Images are processed directly, without a VLM processor.
 """
 
 from __future__ import annotations
@@ -22,10 +21,9 @@ from tqdm import tqdm
 class PairwiseImageDataset(Dataset):
     """Returns (image_chosen, image_rejected, prompt) tuples.
 
-    By convention in HPSv3 json, `path1` is the chosen image and `path2` is
-    rejected (this matches `_convert_A_B_to_chosen_rejected` which simply
-    assigns A->chosen). Soft labels are not handled here; BT loss uses hard
-    chosen/rejected. Confidence filtering is supported.
+    `path1` must be the chosen image and `path2` the rejected image.
+    Soft labels are not used by this training loss. Confidence filtering
+    is supported.
     """
 
     def __init__(

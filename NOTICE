@@ -1,6 +1,6 @@
 DiT-Reward includes training/scoring code developed in an HPSv3-derived codebase.
 The upstream HPSv3 MIT copyright and license are retained in LICENSE and
-third_party/HPSv3-MIT-LICENSE. Upstream project: https://github.com/MizzenAI/HPSv3
+third_party/LICENSE. Upstream project: https://github.com/MizzenAI/HPSv3
 
 Pretrained and derivative model weights are NOT licensed by this source-code
 MIT license. SD3.5-derived weights remain subject to the Stability AI Community

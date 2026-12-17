@@ -2,6 +2,14 @@
 
 ## Source provenance
 
+The public package uses `dit_reward` throughout. Preference training lives in
+`dit_reward/training/`; launch it with `python -m dit_reward.training.train`.
+Inference uses `DiTReward`, with `SD3RewardConfig` / `SD3RewardModel` and
+`QwenRewardConfig` / `QwenRewardModel` as the backbone implementations.
+This naming cleanup leaves model parameters, tensor names, checkpoint fields,
+and scoring computations unchanged. Published safetensors checkpoints do not
+need conversion. See `NOTICE` and `LICENSE` for upstream attribution.
+
 Native training code was selected from the research codebase's `diffusion_rm`
 branch at source commit `a4ac2e9`, including its current working-tree changes.
 The source revision alone therefore does not identify every released file.

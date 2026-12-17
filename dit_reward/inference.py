@@ -77,7 +77,7 @@ class DiTReward:
         self.device = torch.device(device)
         raw = dict(self.config["model_parameters"])
         if self.config["architecture"] == "sd3":
-            from .sd3_reward_model import GenRMConfig, GenerativeBackboneRewardModel
+            from .sd3_reward_model import SD3RewardConfig, SD3RewardModel
             if backbone_path is None:
                 from huggingface_hub import snapshot_download
                 backbone_path = snapshot_download(
@@ -86,11 +86,11 @@ class DiTReward:
                 )
             raw["pretrained_path"] = str(Path(backbone_path).resolve())
             raw["component_path"] = str(root / "components")
-            model_class, config_class = GenerativeBackboneRewardModel, GenRMConfig
+            model_class, config_class = SD3RewardModel, SD3RewardConfig
         elif self.config["architecture"] == "qwenimage":
-            from .qwen_reward_model import QwenImageRMConfig, QwenImageRewardModel
+            from .qwen_reward_model import QwenRewardConfig, QwenRewardModel
             raw["pretrained_path"] = str(root / "components")
-            model_class, config_class = QwenImageRewardModel, QwenImageRMConfig
+            model_class, config_class = QwenRewardModel, QwenRewardConfig
         else:
             raise ValueError("Unsupported architecture")
         valid = {field.name for field in fields(config_class)}

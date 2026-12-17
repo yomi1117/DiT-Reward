@@ -1,8 +1,8 @@
-"""Training entrypoint for hpsv3_genrm (clean-image BT reward).
+"""Train DiT-Reward with pairwise Bradley-Terry preference loss.
 
 Supports two routes controlled by `model.backbone_type` in yaml:
-- sd3: SD3.5 medium/large via `reward_model.py`
-- qwenimage: Qwen-Image via `qwenimage_reward_model.py`
+- sd3: SD3.5-Medium/Large via `sd3.py`
+- qwenimage: Qwen-Image via `qwen.py`
 """
 
 from __future__ import annotations
@@ -45,8 +45,8 @@ except Exception:
     pass
 
 from .dataset import PairwiseImageCollator, PairwiseImageDataset
-from .qwenimage_reward_model import QwenImageRMConfig, QwenImageRewardModel
-from .reward_model import GenRMConfig, GenerativeBackboneRewardModel
+from .qwen import QwenRewardConfig, QwenRewardModel
+from .sd3 import SD3RewardConfig, SD3RewardModel
 from .trainer import BTRewardTrainer, compute_pairwise_accuracy
 
 
@@ -124,9 +124,9 @@ def _apply_overrides(cfg: Dict[str, Any], overrides: List[str]) -> List[Tuple[st
 def _parse_model_cfg(model_raw: dict):
     backbone_type = str(model_raw.get("backbone_type", "sd3")).lower()
     if backbone_type == "qwenimage":
-        model_cfg = QwenImageRMConfig(**_filter_kwargs(QwenImageRMConfig, model_raw))
+        model_cfg = QwenRewardConfig(**_filter_kwargs(QwenRewardConfig, model_raw))
     elif backbone_type == "sd3":
-        model_cfg = GenRMConfig(**_filter_kwargs(GenRMConfig, model_raw))
+        model_cfg = SD3RewardConfig(**_filter_kwargs(SD3RewardConfig, model_raw))
     else:
         raise ValueError("Supported backbones: sd3, qwenimage")
     return model_cfg, backbone_type
@@ -146,7 +146,7 @@ def parse_yaml(
 
     training_raw = dict(cfg.get("training", {}))
     if "output_dir" not in training_raw:
-        training_raw["output_dir"] = "output_models_genrm/run"
+        training_raw["output_dir"] = "outputs/run"
     training_args = ExtraTrainingConfig(**_filter_kwargs(ExtraTrainingConfig, training_raw))
     return model_cfg, backbone_type, data_cfg, training_args, applied
 
@@ -169,10 +169,10 @@ def build_eval_datasets(data_cfg: DataConfig):
 
 def _build_model_and_trainer(backbone_type, model_cfg, training_args, train_ds, eval_dict, collator):
     if backbone_type == "qwenimage":
-        model = QwenImageRewardModel(model_cfg)
+        model = QwenRewardModel(model_cfg)
         trainer_cls = BTRewardTrainer
     else:
-        model = GenerativeBackboneRewardModel(model_cfg)
+        model = SD3RewardModel(model_cfg)
         trainer_cls = BTRewardTrainer
 
     trainer = trainer_cls(
@@ -247,10 +247,10 @@ def main():
             }
             json.dump(dump, f, indent=2)
         if applied_overrides:
-            print(f"[hpsv3_genrm] applied {len(applied_overrides)} override(s):")
+            print(f"[dit_reward] applied {len(applied_overrides)} override(s):")
             for k, v in applied_overrides:
                 print(f"  {k} = {v!r}")
-        print(f"[hpsv3_genrm] output_dir = {training_args.output_dir}")
+        print(f"[dit_reward] output_dir = {training_args.output_dir}")
 
     train_ds = PairwiseImageDataset(
         data_cfg.train_json_list,
@@ -270,13 +270,13 @@ def main():
     )
 
     if training_args.local_rank in (-1, 0):
-        print(f"[hpsv3_genrm] backbone={backbone_type} train samples: {len(train_ds)}")
+        print(f"[dit_reward] backbone={backbone_type} train samples: {len(train_ds)}")
         if eval_dict:
             for k, v in eval_dict.items():
-                print(f"[hpsv3_genrm] eval `{k}`: {len(v)}")
+                print(f"[dit_reward] eval `{k}`: {len(v)}")
         n_total = sum(p.numel() for p in model.parameters())
         n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
-        print(f"[hpsv3_genrm] params: {n_train/1e6:.2f}M trainable / {n_total/1e6:.2f}M total")
+        print(f"[dit_reward] params: {n_train/1e6:.2f}M trainable / {n_total/1e6:.2f}M total")
 
     trainer.train(training_args.resume_from_checkpoint)
 

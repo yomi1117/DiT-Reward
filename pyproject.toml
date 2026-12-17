@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dit-reward"
 version = "0.1.0"
-description = "DiT-Reward: Generative Representations for Text-to-Image Reward Modeling"
+description = "[ICLR 2027] DiT-Reward: Generative Representations for Text-to-Image Reward Modeling"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -21,4 +21,4 @@ dependencies = [
 train = ["deepspeed>=0.17", "tensorboard>=2.18"]
 
 [tool.setuptools.packages.find]
-include = ["dit_reward*", "hpsv3_genrm*"]
+include = ["dit_reward*"]

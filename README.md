@@ -1,6 +1,4 @@
-# DiT-Reward
-
-**DiT-Reward: Generative Representations for Text-to-Image Reward Modeling**
+<h1 align="center">[ICLR 2027] DiT-Reward:<br>Generative Representations for Text-to-Image Reward Modeling</h1>
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR%202027-Accepted-brightgreen)](https://openreview.net/forum?id=p8xNqw3W5Y)
 [![arXiv](https://img.shields.io/badge/arXiv-2606.23626-b31b1b.svg)](https://arxiv.org/abs/2606.23626)
@@ -145,7 +143,7 @@ Download the base model, prepare your preference pairs following the JSON schema
 python scripts/download_base.py --model medium --output pretrained/sd35-medium
 
 torchrun --standalone --nnodes=1 --nproc_per_node=8 \
-  -m hpsv3_genrm.train --config configs/medium.yaml --tag medium-fullft
+  -m dit_reward.training.train --config configs/medium.yaml --tag medium-fullft
 ```
 
 ### Pairwise Evaluation (Pick-a-Pic)
@@ -180,7 +178,7 @@ python scripts/evaluate_pickapic.py \
 
 ## Acknowledgements & License
 
-This codebase builds upon conventions from [HPSv3](https://github.com/MizzenAI/HPSv3). We also acknowledge LRM for prior exploration of diffusion-native / MMDiT reward modeling and [Flow-GRPO](https://github.com/yifan123/flow_grpo) for the policy-optimization framework.
+We thank [HPSv3](https://github.com/MizzenAI/HPSv3) for the upstream code and data conventions, LRM for prior diffusion-native / MMDiT reward exploration, and [Flow-GRPO](https://github.com/yifan123/flow_grpo) for the policy-optimization framework.
 
 - **Code**: Released under the [MIT License](LICENSE) (see [NOTICE](NOTICE) for upstream attributions).
 - **Model Weights & Datasets**: Subject to their respective upstream licenses (Stability AI Community License for SD3.5 derivatives, Apache-2.0 for Qwen-Image derivatives).
