@@ -1,0 +1,46 @@
+model:
+  backbone_type: qwenimage
+  pretrained_path: pretrained/qwen-image
+  feature_block_indices: [29, 39, 49, 59]
+  noise_sigma: 0.005
+  fixed_timestep: null
+  head_hidden_dim: 1536
+  head_dropout: 0.1
+  freeze_vae: true
+  freeze_text_encoders: true
+  freeze_backbone: false
+  backbone_lora: false
+  use_text_conditioning: true
+  use_text_hidden_in_rm_head: false
+  max_text_tokens: 512
+  offload_text_encoders: false
+  backbone_dtype: bfloat16
+data:
+  train_json_list: [data/hpdv3/train.json, data/imagereward/train.json, data/pickapic/train.json]
+  test_json_list: [[HPDv3 test, [data/hpdv3/test.json]]]
+  confidence_threshold: 0.95
+  image_size: 512
+training:
+  output_dir: outputs
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 1
+  num_train_epochs: 3
+  learning_rate: 1.0e-5
+  rm_head_lr: 5.0e-5
+  warmup_ratio: 0.08
+  lr_scheduler_type: cosine
+  weight_decay: 0.0
+  loss_margin: 0.0
+  bf16: true
+  gradient_checkpointing: true
+  deepspeed: configs/zero2.json
+  eval_strategy: steps
+  eval_steps: 100
+  save_strategy: steps
+  save_steps: 100
+  logging_steps: 20
+  save_total_limit: 2
+  report_to: tensorboard
+  seed: 42
+  remove_unused_columns: false

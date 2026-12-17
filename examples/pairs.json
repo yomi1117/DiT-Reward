@@ -1,0 +1,8 @@
+[
+  {
+    "prompt": "A red bicycle beside a tree.",
+    "path1": "data/example/preferred.png",
+    "path2": "data/example/rejected.png",
+    "confidence": 1.0
+  }
+]

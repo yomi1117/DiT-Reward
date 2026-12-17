@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+# Python/editor/build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Data, weights and experimental output are not source code
+pretrained/
+data/
+outputs/
+results/
+logs/
+wandb/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.log

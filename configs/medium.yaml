@@ -1,0 +1,47 @@
+# Reference configuration from the released Medium checkpoint's training record.
+# Configured budget is not the released checkpoint's completed training duration.
+model:
+  backbone_type: sd3
+  pretrained_path: pretrained/sd35-medium
+  feature_block_indices: [11, 17, 23]
+  noise_sigma: 0.005
+  fixed_timestep: null
+  head_hidden_dim: 1024
+  head_dropout: 0.1
+  freeze_vae: true
+  freeze_text_encoders: true
+  freeze_backbone: false
+  backbone_lora: false
+  use_text_conditioning: true
+  max_t5_tokens: 154
+  max_clip_tokens: 77
+  backbone_dtype: bfloat16
+data:
+  train_json_list: [data/hpdv3/train.json, data/imagereward/train.json, data/pickapic/train.json]
+  test_json_list: [[HPDv3 test, [data/hpdv3/test.json]]]
+  confidence_threshold: 0.95
+  image_size: 512
+training:
+  output_dir: outputs
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  num_train_epochs: 10
+  learning_rate: 5.0e-6
+  rm_head_lr: 1.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: cosine
+  weight_decay: 0.0
+  loss_margin: 0.0
+  bf16: true
+  gradient_checkpointing: true
+  deepspeed: configs/zero2.json
+  eval_strategy: steps
+  eval_steps: 500
+  save_strategy: steps
+  save_steps: 500
+  logging_steps: 20
+  save_total_limit: 2
+  report_to: tensorboard
+  seed: 42
+  remove_unused_columns: false

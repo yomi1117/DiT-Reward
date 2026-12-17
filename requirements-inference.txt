@@ -1,0 +1,10 @@
+diffusers==0.36.0
+transformers==4.57.1
+accelerate==1.10.1
+peft==0.17.1
+safetensors>=0.5.3,<0.8
+huggingface_hub>=0.34,<2
+Pillow>=10
+sentencepiece>=0.2
+protobuf>=4
+# Install a compatible CUDA PyTorch/torchvision pair separately.

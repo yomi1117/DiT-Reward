@@ -1,0 +1,13 @@
+DiT-Reward includes training/scoring code developed in an HPSv3-derived codebase.
+The upstream HPSv3 MIT copyright and license are retained in LICENSE and
+third_party/HPSv3-MIT-LICENSE. Upstream project: https://github.com/MizzenAI/HPSv3
+
+Pretrained and derivative model weights are NOT licensed by this source-code
+MIT license. SD3.5-derived weights remain subject to the Stability AI Community
+License; Qwen-Image-derived weights retain the applicable Apache-2.0 notices.
+Dataset licenses and access restrictions apply independently.
+
+DiT-Reward builds on earlier diffusion-native reward modeling, including LRM
+(Diffusion Model as a Noise-Aware Latent Reward Model for Step-Level Preference
+Optimization). LRM also explored MMDiT; this repository does not claim to be the
+first use of a diffusion model or MMDiT as a reward model.
