@@ -2,7 +2,7 @@
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR%202027-Accepted-brightgreen)](https://openreview.net/forum?id=p8xNqw3W5Y)
 [![arXiv](https://img.shields.io/badge/arXiv-2606.23626-b31b1b.svg)](https://arxiv.org/abs/2606.23626)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Models-DiT--Reward-yellow)](https://huggingface.co/iclr2027-7366)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Models-DiT--Reward-yellow)](https://huggingface.co/TraitorYomi)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 
 ---
@@ -66,7 +66,7 @@ Evaluated across four standard text-to-image human preference benchmarks (pairwi
 | **DiT-Reward (SD3.5-Large)** | <u>67.0</u> | 66.7 | <u>85.6</u> | <u>77.6</u> |
 | **DiT-Reward (Qwen-Image)** | <u>67.0</u> | <u>69.8</u> | **85.9** | **79.1** |
 
-<sub>* Evaluated under our unified Pick-a-Pic protocol (see [data and evaluation](docs/data_and_evaluation.md)). Raw evaluation artifacts are hosted at [iclr2027-7366/data](https://huggingface.co/datasets/iclr2027-7366/data).</sub>
+<sub>* Evaluated under our unified Pick-a-Pic protocol (see [data and evaluation](docs/data_and_evaluation.md)). Raw evaluation artifacts are hosted at [TraitorYomi/data](https://huggingface.co/datasets/TraitorYomi/data).</sub>
 
 ### 3. Policy Optimization (Flow-GRPO)
 
@@ -84,11 +84,13 @@ When used as the reward signal to optimize Stable Diffusion 3.5 Large with Flow-
 
 | Model | Backbone | Hugging Face | Weight License |
 |---|---|---|---|
-| **DiT-Reward-SD35-Medium** | SD3.5-Medium | [`iclr2027-7366/DiT-Reward-SD35-Medium`](https://huggingface.co/iclr2027-7366/DiT-Reward-SD35-Medium) | Stability AI Community License |
-| **DiT-Reward-SD35-Large** | SD3.5-Large | [`iclr2027-7366/DiT-Reward-SD35-Large`](https://huggingface.co/iclr2027-7366/DiT-Reward-SD35-Large) | Stability AI Community License |
-| **DiT-Reward-Qwen-Image** | Qwen-Image | [`iclr2027-7366/DiT-Reward-Qwen-Image`](https://huggingface.co/iclr2027-7366/DiT-Reward-Qwen-Image) | Apache-2.0 |
+| **DiT-Reward-SD35-Medium** | SD3.5-Medium | [`TraitorYomi/DiT-Reward-SD35-Medium`](https://huggingface.co/TraitorYomi/DiT-Reward-SD35-Medium) | Stability AI Community License |
+| **DiT-Reward-SD35-Large** | SD3.5-Large | [`TraitorYomi/DiT-Reward-SD35-Large`](https://huggingface.co/TraitorYomi/DiT-Reward-SD35-Large) | Stability AI Community License |
+| **DiT-Reward-Qwen-Image** | Qwen-Image | [`TraitorYomi/DiT-Reward-Qwen-Image`](https://huggingface.co/TraitorYomi/DiT-Reward-Qwen-Image) | Apache-2.0 |
 
 For exact feature-block indices, checkpoint provenance, and verification details, see [docs/reproduction.md](docs/reproduction.md).
+
+The original anonymous repositories remain available to preserve links in the paper and review discussion. The official releases above contain the same model weights and inference code, with updated model cards.
 
 ---
 
@@ -117,7 +119,7 @@ from dit_reward.inference import DiTReward
 
 torch.manual_seed(0)
 model = DiTReward.from_pretrained(
-    "iclr2027-7366/DiT-Reward-SD35-Large",
+    "TraitorYomi/DiT-Reward-SD35-Large",
     device="cuda",
     verify_hashes=True,
 )
@@ -161,7 +163,7 @@ torchrun --standalone --nnodes=1 --nproc_per_node=8 \
 ```bash
 # Score validation and test splits (resumable, requires pinned HF commit revision)
 python scripts/score_pairs.py \
-  --repo iclr2027-7366/DiT-Reward-SD35-Large \
+  --repo TraitorYomi/DiT-Reward-SD35-Large \
   --revision <40-char-hf-commit> \
   --input data/pickapic/validation.json \
   --output-dir results/pickapic-validation \

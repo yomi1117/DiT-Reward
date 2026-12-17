@@ -23,9 +23,9 @@ if __name__ == "__main__":
     torch.manual_seed(args.seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
-    repo = {"medium":"iclr2027-7366/DiT-Reward-SD35-Medium",
-            "large":"iclr2027-7366/DiT-Reward-SD35-Large",
-            "qwen":"iclr2027-7366/DiT-Reward-Qwen-Image"}[args.model]
+    repo = {"medium":"TraitorYomi/DiT-Reward-SD35-Medium",
+            "large":"TraitorYomi/DiT-Reward-SD35-Large",
+            "qwen":"TraitorYomi/DiT-Reward-Qwen-Image"}[args.model]
     scorer = DiTReward.from_pretrained(repo, revision=args.revision,
         backbone_path=args.backbone, device=args.device, verify_hashes=True)
     scores = scorer.score(args.image, args.prompt, batch_size=args.batch_size)
