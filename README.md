@@ -1,9 +1,24 @@
 <h1 align="center">[ICLR 2027] DiT-Reward:<br>Generative Representations for Text-to-Image Reward Modeling</h1>
 
-[![ICLR 2027](https://img.shields.io/badge/ICLR%202027-Accepted-brightgreen)](https://openreview.net/forum?id=p8xNqw3W5Y)
-[![arXiv](https://img.shields.io/badge/arXiv-2606.23626-b31b1b.svg)](https://arxiv.org/abs/2606.23626)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Models-DiT--Reward-yellow)](https://huggingface.co/TraitorYomi)
-[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://www.tsinghua.edu.cn/en/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/tsinghua-logo-dark.png">
+      <img src="assets/tsinghua-logo.png" alt="Tsinghua University" height="46">
+    </picture>
+  </a>
+  &emsp;&emsp;&emsp;
+  <a href="https://www.jd.com/">
+    <img src="assets/jd-logo.png" alt="JD.com — 京东" height="46">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://openreview.net/forum?id=p8xNqw3W5Y"><img src="https://img.shields.io/badge/ICLR%202027-Accepted-brightgreen" alt="ICLR 2027 — Accepted"></a>
+  <a href="https://arxiv.org/abs/2606.23626"><img src="https://img.shields.io/badge/arXiv-2606.23626-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://huggingface.co/TraitorYomi"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-DiT--Reward-yellow" alt="Hugging Face models"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-MIT-blue.svg" alt="Code license: MIT"></a>
+</p>
 
 ---
 
