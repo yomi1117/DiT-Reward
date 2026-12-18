@@ -1,16 +1,12 @@
 <h1 align="center">[ICLR 2027] DiT-Reward:<br>Generative Representations for Text-to-Image Reward Modeling</h1>
 
 <p align="center">
-  <a href="https://www.tsinghua.edu.cn/en/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/tsinghua-logo-dark.png">
-      <img src="assets/tsinghua-logo.png" alt="Tsinghua University" height="46">
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tsinghua-logo-dark.png">
+    <img src="assets/tsinghua-logo.png" alt="Tsinghua University" height="46">
+  </picture>
   &emsp;&emsp;&emsp;
-  <a href="https://www.jd.com/">
-    <img src="assets/jd-logo.png" alt="JD.com — 京东" height="46">
-  </a>
+  <img src="assets/jd-explore-logo.png" alt="京东探索研究院 — Joy Future Academy, JD" height="46">
 </p>
 
 <p align="center">
